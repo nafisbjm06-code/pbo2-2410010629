@@ -20,4 +20,10 @@ public record Peminjaman(int id, int anggotaId, int bukuId, LocalDate tanggalPin
         return new Peminjaman(id, anggotaId, bukuId, tanggalPinjam, jatuhTempo, tanggal,
                 dendaAkhir);
     }
+
+    /** Salinan peminjaman dengan tanggal jatuh tempo baru. */
+    public Peminjaman denganJatuhTempo(LocalDate jatuhTempoBaru) {
+        return new Peminjaman(id, anggotaId, bukuId, tanggalPinjam, jatuhTempoBaru,
+                tanggalKembali, denda);
+    }
 }
